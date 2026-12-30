@@ -1,0 +1,321 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px 12px;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc1d6, #fff0f5);
+    overflow-x: hidden;
+}
+
+.welcome {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(180, 80, 120, 0.15);
+    animation: appear 1s ease;
+}
+
+.heart {
+    font-size: 55px;
+    color: #e879a0;
+    margin-bottom: 15px;
+    animation: heartbeat 1.8s infinite;
+}
+
+h1 {
+    color: #a83e68;
+    font-size: clamp(27px, 6vw, 40px);
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #a83e68;
+    margin-top: 20px;
+}
+
+p {
+    color: #855267;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    margin-top: 15px;
+    border-radius: 30px;
+    background: #e879a0;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ce527e;
+    transform: translateY(-3px);
+}
+
+/* Photo gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.photo-card {
+    padding: 9px 9px 15px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px rgba(150, 70, 100, 0.15);
+    transform: rotate(-1deg);
+    transition: 0.3s ease;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.photo-card:hover {
+    transform: scale(1.04) rotate(0deg);
+    z-index: 3;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.slide-text {
+    max-width: 650px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: rgba(232, 121, 160, 0.65);
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 0;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .welcome {
+        padding: 30px 16px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-card img {
+        height: 150px;
+    }
+}
+
+/* Final envelope */
+
+.envelope-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 190px;
+    margin: 25px auto;
+    perspective: 800px;
+}
+
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 145px;
+    background: #e879a0;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px rgba(160, 70, 110, 0.2);
+}
+
+.envelope-letter {
+    position: absolute;
+    left: 15px;
+    bottom: 8px;
+    width: 200px;
+    height: 120px;
+    background: #fffafc;
+    border-radius: 5px;
+    transition: transform 1s ease;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f39ab7;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+    z-index: 3;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e879a0;
+    clip-path: polygon(0 100%, 0 0, 50% 60%, 100% 0, 100% 100%);
+    border-radius: 8px;
+    z-index: 2;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 4;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 30px;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.opened .envelope-letter {
+    transform: translateY(-105px);
+}
+
+/* Letter */
+
+.letter-paper {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 700px;
+    max-height: 75vh;
+    overflow-y: auto;
+    margin: 0 auto;
+    padding: 35px 28px;
+    background: #fffafc;
+    border: 1px solid #f5d5e0;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(160, 70, 110, 0.15);
+    text-align: left;
+    animation: letterAppear 1s ease;
+}
+
+.letter-paper h1 {
+    text-align: center;
+    font-size: clamp(25px, 5vw, 34px);
+}
+
+.letter-paper .heart {
+    text-align: center;
+}
+
+.letter-paper p {
+    color: #855267;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.letter-paper h2 {
+    text-align: center;
+    line-height: 1.5;
+    margin: 30px 0;
+}
+
+.letter-signature {
+    text-align: center;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .letter-paper {
+        padding: 25px 18px;
+        max-height: 78vh;
+    }
+}
+.music-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    padding: 12px 20px;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 30px;
+    background: rgba(232, 121, 160, 0.9);
+    color: white;
+    box-shadow: 0 5px 20px rgba(180, 80, 120, 0.2);
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+}
+
+.music-button:hover {
+    transform: translateY(-3px);
+    background: #ce527e;
+}
